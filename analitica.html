@@ -1,0 +1,262 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo 3T | Analítica, TOP y Filtros de Incidencias</title>
+    <link rel="icon" type="image/avif" href="img/Logo.avif">
+    <link rel="shortcut icon" type="image/avif" href="img/Logo.avif">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Barra Superior -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <span><i class="fas fa-globe-americas"></i> México • Estados Unidos • Canadá</span>
+            <span class="top-bar-tag"><i class="fas fa-chart-line"></i> ANALÍTICA EXCLUSIVA • ADMINISTRACIÓN</span>
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="img/Logo.avif" alt="Logo Grupo 3T">
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-arrow-left"></i> REGISTRO INCIDENCIAS</a></li>
+                    <li><a href="#dashboard-analitica" class="nav-pill-monitoreo"><i class="fas fa-trophy"></i> TOP Y FILTROS</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SECCIÓN ANALÍTICA (EXCLUSIVA ADMINISTRADORES) -->
+    <section id="dashboard-analitica" class="section monitoreo-section">
+        <div class="container">
+            <div class="section-header text-white">
+                <span class="badge-interno"><i class="fas fa-shield-alt"></i> ACCESO EXCLUSIVO • ADMINISTRADORES</span>
+                <h2>ANALÍTICA, TOP DE INCIDENCIAS Y FILTROS</h2>
+                <div class="divider"></div>
+                <p>Consulta rankings de monitoristas y operadores, y filtra por categoría, tipo específico o turno.</p>
+            </div>
+
+            <!-- Acceso Admin -->
+            <div id="analyticsAccessGate" class="login-card">
+                <div class="login-header">
+                    <i class="fas fa-user-shield"></i>
+                    <h3>Acceso de Administrador</h3>
+                    <p>Ingresa tu usuario y contraseña de administrador.</p>
+                </div>
+
+                <form id="analyticsLoginForm">
+                    <div class="form-group">
+                        <label for="anaUsuario">Usuario</label>
+                        <input type="text" id="anaUsuario" placeholder="Ej. guillermo.admin" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="anaPassword">Contraseña</label>
+                        <input type="password" id="anaPassword" placeholder="••••••••" required autocomplete="new-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width">
+                        <i class="fas fa-lock-open"></i> Entrar a Analítica
+                    </button>
+                    <p id="anaLoginError" class="error-msg"></p>
+                </form>
+            </div>
+
+            <!-- Workspace Analítico -->
+            <div id="analyticsWorkspace" class="monitoring-workspace" style="display: none;">
+                <div class="session-bar">
+                    <div class="session-user">
+                        <i class="fas fa-user-check"></i>
+                        <span>Administrador: <strong id="anaUserName">---</strong></span>
+                        <span class="role-pill role-admin">ADMINISTRADOR</span>
+                    </div>
+                    <div class="session-actions">
+                        <a href="index.html" class="btn btn-outline-sm">
+                            <i class="fas fa-clipboard-list"></i> Ir a Registro
+                        </a>
+                        <button type="button" id="anaLogoutBtn" class="btn btn-outline-sm">
+                            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filtros -->
+                <div class="incidencia-form">
+                    <div class="form-grid-4">
+                        <div class="form-group">
+                            <label for="filtroCategoria">Categoría</label>
+                            <select id="filtroCategoria">
+                                <option value="TODAS">Todas las categorías</option>
+                                <option value="Atencion de Alertas">Atencion de Alertas</option>
+                                <option value="Siniestros">Siniestros</option>
+                                <option value="Atencion al Operador">Atencion al Operador</option>
+                                <option value="Atencion a servicio a cliente">Atencion a servicio a cliente</option>
+                                <option value="Revision de Camaras">Revision de Camaras</option>
+                                <option value="Paro de Motor">Paro de Motor</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filtroTipoEspecifico">Tipo específico (SubTema / Motor)</label>
+                            <select id="filtroTipoEspecifico">
+                                <option value="TODOS">Todos los tipos</option>
+                                <option value="Exceso de velocidad">Exceso de velocidad</option>
+                                <option value="Botón de pánico">Botón de pánico</option>
+                                <option value="Detenida en zona de riesgo">Detenida en zona de riesgo</option>
+                                <option value="Desvío de ruta">Desvío de ruta</option>
+                                <option value="Parada no autorizada">Parada no autorizada</option>
+                                <option value="Unidad detenida">Unidad detenida</option>
+                                <option value="Accidente">Accidente</option>
+                                <option value="Robo">Robo</option>
+                                <option value="Intento de robo">Intento de robo</option>
+                                <option value="Daños a unidad">Daños a unidad</option>
+                                <option value="Vandalismo">Vandalismo</option>
+                                <option value="Falla de unidad">Falla de unidad</option>
+                                <option value="Operador enfermo">Operador enfermo</option>
+                                <option value="Tarjeta IAVE">Tarjeta IAVE</option>
+                                <option value="Orientación">Orientación</option>
+                                <option value="Falta de combustible">Falta de combustible</option>
+                                <option value="Gastos">Gastos</option>
+                                <option value="Pensión">Pensión</option>
+                                <option value="Ubicación">Ubicación</option>
+                                <option value="ETA">ETA</option>
+                                <option value="Casetas / Espejo">Casetas / Espejo</option>
+                                <option value="Cambio de ruta">Cambio de ruta</option>
+                                <option value="Validación de estatus">Validación de estatus</option>
+                                <option value="Cámara obstruida">Cámara obstruida</option>
+                                <option value="Sin cinturón de seguridad">Sin cinturón de seguridad</option>
+                                <option value="Terceras personas">Terceras personas</option>
+                                <option value="Personal somnoliento">Personal somnoliento</option>
+                                <option value="Uso de celular">Uso de celular</option>
+                                <option value="Ausencia de conductor">Ausencia de conductor</option>
+                                <option value="Encender">Motor: Encender</option>
+                                <option value="Apagar">Motor: Apagar</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filtroTurno">Turno</label>
+                            <select id="filtroTurno">
+                                <option value="TODOS">Todos los turnos</option>
+                                <option value="Día">Día (07:30 - 19:30)</option>
+                                <option value="Noche">Noche (19:31 - 07:29)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="display: flex; align-items: flex-end;">
+                            <button type="button" id="limpiarFiltrosBtn" class="btn btn-secondary-sm full-width">
+                                <i class="fas fa-undo"></i> Limpiar Filtros
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- KPIs -->
+                    <div class="form-grid-3" style="margin-top: 8px;">
+                        <div class="ranking-item">
+                            <span>Total Incidencias Filtradas</span>
+                            <strong id="kpiTotal">0</strong>
+                        </div>
+                        <div class="ranking-item">
+                            <span>Top Monitorista</span>
+                            <strong id="kpiTopMonitor">—</strong>
+                        </div>
+                        <div class="ranking-item">
+                            <span>Top Operador</span>
+                            <strong id="kpiTopOperador">—</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TOPs -->
+                <div class="form-grid-2" style="padding: 0 30px 24px;">
+                    <div class="bitacora-box" style="margin: 0;">
+                        <div class="bitacora-header">
+                            <h3><i class="fas fa-user-clock"></i> TOP Monitoristas (Quien recibe)</h3>
+                        </div>
+                        <div id="topMonitoristasList" class="ranking-list"></div>
+                    </div>
+
+                    <div class="bitacora-box" style="margin: 0;">
+                        <div class="bitacora-header">
+                            <h3><i class="fas fa-truck"></i> TOP Operadores con más incidencias</h3>
+                        </div>
+                        <div id="topOperadoresList" class="ranking-list"></div>
+                    </div>
+                </div>
+
+                <!-- Tabla Filtrada -->
+                <div class="bitacora-box">
+                    <div class="bitacora-header">
+                        <h3><i class="fas fa-filter"></i> Incidencias según filtro activo</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="bitacora-table">
+                            <thead>
+                                <tr>
+                                    <th>Hora (24h)</th>
+                                    <th>Turno</th>
+                                    <th>Económico</th>
+                                    <th>Operador</th>
+                                    <th>Quien recibe</th>
+                                    <th>Categoría</th>
+                                    <th>SubTema / Motor</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detalleFiltradoBody">
+                                <tr class="empty-row">
+                                    <td colspan="7">Sin datos cargados.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <img src="img/Logo.avif" alt="Grupo 3T" class="footer-logo">
+                <p>TRANSFORMANDO EL TRANSPORTE TERRESTRE</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Grupo 3T • Uso Interno de Monitoreo.</p>
+        </div>
+    </footer>
+
+    <!-- Marca de Agua Fija + Botón de GitHub en Esquina -->
+    <div class="watermark-dock">
+        <div class="watermark-fixed" aria-hidden="true">
+            VERSION DE PRUEBA DEL NUEVO SISTEMA DE INCIDENCIAS, DESARROLLADO POR ANGEL JUAN PABLO ESQUIVEL SAUCEDA MONITORISTA 3T
+        </div>
+        <a href="https://github.com/iJuanFly"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="github-corner-btn"
+           aria-label="Abrir GitHub de iJuanFly"
+           title="GitHub: https://github.com/iJuanFly">
+            <i class="fab fa-github"></i>
+            <span>GitHub</span>
+        </a>
+    </div>
+
+    <script src="analitica.js"></script>
+</body>
+</html>

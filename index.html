@@ -1,0 +1,387 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo 3T | Sistema de Incidencias - Monitoreo</title>
+    <link rel="icon" type="image/avif" href="img/Logo.avif">
+    <link rel="shortcut icon" type="image/avif" href="img/Logo.avif">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Barra Superior -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <span><i class="fas fa-globe-americas"></i> México • Estados Unidos • Canadá</span>
+            <span class="top-bar-tag"><i class="fas fa-shield-alt"></i> PORTAL INTERNO • ÁREA DE MONITOREO</span>
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="img/Logo.avif" alt="Logo Grupo 3T">
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#monitoreo-empleados" class="nav-pill-monitoreo"><i class="fas fa-user-lock"></i> MONITOREO</a></li>
+                    <li id="navAnalyticsItem" style="display: none;"><a href="analitica.html"><i class="fas fa-trophy"></i> TOP Y FILTROS</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SECCIÓN DE EMPLEADOS: LOGIN OBLIGATORIO + REGISTRO DE INCIDENCIAS -->
+    <section id="monitoreo-empleados" class="section monitoreo-section">
+        <div class="container">
+            <div class="section-header text-white">
+                <span class="badge-interno"><i class="fas fa-lock"></i> ACCESO EXCLUSIVO • MONITOREO Y ADMINISTRACIÓN</span>
+                <h2>REGISTRO DE INCIDENCIAS — MONITOREO</h2>
+                <div class="divider"></div>
+                <p>Inicia sesión con tu cuenta asignada para operar en el sistema.</p>
+            </div>
+
+            <!-- Vista 1: Login Obligatorio -->
+            <div id="loginGate" class="login-card">
+                <div class="login-header">
+                    <i class="fas fa-user-shield"></i>
+                    <h3>Iniciar Sesión</h3>
+                    <p>Ingresa tu usuario y contraseña.</p>
+                </div>
+
+                <form id="employeeLoginForm">
+                    <div class="form-group">
+                        <label for="empUsuario">Usuario</label>
+                        <input type="text" id="empUsuario" placeholder="Ej. eliza.3t o guillermo.admin" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="empPassword">Contraseña</label>
+                        <input type="password" id="empPassword" placeholder="••••••••" required autocomplete="new-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width">
+                        <i class="fas fa-sign-in-alt"></i> Ingresar
+                    </button>
+                    <p id="loginError" class="error-msg"></p>
+                </form>
+            </div>
+
+            <!-- Vista 2: Módulo de Captura y Administración -->
+            <div id="monitoringWorkspace" class="monitoring-workspace" style="display: none;">
+                <div class="session-bar">
+                    <div class="session-user">
+                        <i class="fas fa-id-badge"></i>
+                        <span>Sesión activa: <strong id="activeUserName">---</strong></span>
+                        <span id="activeRoleBadge" class="role-pill role-monitorista">MONITORISTA</span>
+                    </div>
+                    <div class="session-actions">
+                        <a href="analitica.html" id="btnIrAnalitica" class="btn btn-outline-sm" style="display: none;">
+                            <i class="fas fa-trophy"></i> TOP y Filtros
+                        </a>
+                        <button type="button" id="logoutBtn" class="btn btn-outline-sm">
+                            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                        </button>
+                    </div>
+                </div>
+
+                <form id="incidenciaForm" class="incidencia-form">
+                    <!-- Fila 1: Número Económico y Operador Automático -->
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label for="numEconomico">Número Económico *</label>
+                            <input type="text" id="numEconomico" list="economicosList" placeholder="Ej. TLM-253 o 253" required autocomplete="off">
+                            <datalist id="economicosList"></datalist>
+                            <small class="field-helper">Ingresa el económico para asignar automáticamente el operador.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="operadorAsignado">Operador (Automático)</label>
+                            <input type="text" id="operadorAsignado" readonly placeholder="Se asigna con el económico...">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="estadoUnidadLista">Unidad / Prefijo</label>
+                            <input type="text" id="estadoUnidadLista" readonly placeholder="Sin consultar">
+                        </div>
+                    </div>
+
+                    <!-- Fila 2: Quien recibe (auto), Turno (auto), Medio y Empresa -->
+                    <div class="form-grid-4">
+                        <div class="form-group">
+                            <label for="quienRecibe">Quien recibe (Automático)</label>
+                            <input type="text" id="quienRecibe" class="auto-field" readonly required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="turno">Turno (Automático)</label>
+                            <input type="text" id="turno" class="auto-field" readonly required>
+                            <small id="horaPcInfo" class="field-helper">Día: 07:30 - 19:30 • Noche: 19:31 - 07:29</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="medioRecepcion">Medio de recepción *</label>
+                            <select id="medioRecepcion" required>
+                                <option value="">Selecciona...</option>
+                                <option value="Operador">Operador</option>
+                                <option value="Servicio a Cliente">Servicio a Cliente</option>
+                                <option value="Alertas">Alertas</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="empresaInc">Empresa *</label>
+                            <select id="empresaInc" required>
+                                <option value="">Selecciona...</option>
+                                <option value="TLM">TLM</option>
+                                <option value="SET">SET</option>
+                                <option value="ETO">ETO</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Fila 3: Categoría y SubTema Dinámico -->
+                    <div id="categoriaSubtemaRow" class="form-grid-2">
+                        <div class="form-group">
+                            <label for="categoriaInc">Categoría *</label>
+                            <select id="categoriaInc" required>
+                                <option value="">Selecciona una categoría...</option>
+                                <option value="Atencion de Alertas">Atencion de Alertas</option>
+                                <option value="Siniestros">Siniestros</option>
+                                <option value="Atencion al Operador">Atencion al Operador</option>
+                                <option value="Atencion a servicio a cliente">Atencion a servicio a cliente</option>
+                                <option value="Revision de Camaras">Revision de Camaras</option>
+                                <option value="Paro de Motor">Paro de Motor</option>
+                            </select>
+                        </div>
+
+                        <div id="subTemaGroup" class="form-group">
+                            <label for="subTemaInc">SubTema *</label>
+                            <select id="subTemaInc" required disabled>
+                                <option value="">Primero elige una categoría...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Recuadro Extra Exclusivo para Paro de Motor -->
+                    <div id="paroMotorBox" class="paro-motor-box" style="display: none;">
+                        <div class="paro-motor-title">
+                            <i class="fas fa-exclamation-triangle"></i> ALERTA — PARO DE MOTOR
+                        </div>
+                        <div class="form-group">
+                            <label for="accionParoMotor">¿Se encenderá o apagará? *</label>
+                            <select id="accionParoMotor">
+                                <option value="">Selecciona una opción...</option>
+                                <option value="Encender">Encender</option>
+                                <option value="Apagar">Apagar</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="observacionesInc">Observaciones / Detalles del reporte</label>
+                        <textarea id="observacionesInc" rows="3" placeholder="Escribe los detalles de la incidencia..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check-circle"></i> Registrar Incidencia
+                    </button>
+                    <p id="incidenciaFeedback" class="feedback-msg"></p>
+                </form>
+
+                <!-- Bitácora: Solo lectura para Monitoristas; Descargar/Editar/Eliminar solo para Admins -->
+                <div class="bitacora-box">
+                    <div class="bitacora-header">
+                        <h3><i class="fas fa-database"></i> Incidencias Registradas</h3>
+                        <div id="adminToolbar" class="admin-toolbar" style="display: none;">
+                            <button type="button" id="exportCsvAdminBtn" class="btn-admin-export">
+                                <i class="fas fa-file-csv"></i> Descargar CSV
+                            </button>
+                        </div>
+                        <span id="monitorReadonlyBadge" class="readonly-badge">
+                            <i class="fas fa-lock"></i> Solo registro (sin permisos de edición/descarga)
+                        </span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="bitacora-table">
+                            <thead id="bitacoraHead"></thead>
+                            <tbody id="bitacoraBody">
+                                <tr class="empty-row">
+                                    <td colspan="9">Cargando registros...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Panel Exclusivo para Administradores: Usuarios Registrados (Activos / Inactivos) y Alta -->
+                <div id="adminUsersPanel" class="admin-users-panel" style="display: none;">
+                    <div class="bitacora-header">
+                        <h3><i class="fas fa-users-cog"></i> Monitoristas y Usuarios Registrados</h3>
+                        <span class="role-pill role-admin">SOLO ADMINISTRADORES</span>
+                    </div>
+
+                    <div class="table-responsive" style="margin-top: 16px;">
+                        <table class="bitacora-table">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Usuario</th>
+                                    <th>Rol</th>
+                                    <th>Estado</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usuariosAdminBody">
+                                <tr class="empty-row">
+                                    <td colspan="5">Cargando usuarios...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <form id="createUserForm" class="create-user-form">
+                        <div class="form-grid-4">
+                            <div class="form-group">
+                                <label for="newUserNombre">Nombre completo *</label>
+                                <input type="text" id="newUserNombre" placeholder="Ej. Carlos Pérez" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newUserLogin">Usuario (login) *</label>
+                                <input type="text" id="newUserLogin" placeholder="Ej. carlos.3t" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newUserPassword">Contraseña *</label>
+                                <input type="password" id="newUserPassword" placeholder="Mínimo 6 caracteres" required minlength="6">
+                            </div>
+                            <div class="form-group">
+                                <label for="newUserRol">Rol *</label>
+                                <select id="newUserRol" required>
+                                    <option value="monitorista">Monitorista</option>
+                                    <option value="admin">Administrador</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Guardar Usuario en BD
+                        </button>
+                        <p id="userAdminFeedback" class="feedback-msg"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Edición Exclusivo para Administradores -->
+    <div id="editModal" class="modal-backdrop" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Editar Incidencia</h3>
+                <button type="button" id="closeEditModal" class="modal-close">&times;</button>
+            </div>
+            <form id="editIncidenciaForm">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label for="editEconomico">Económico *</label>
+                    <input type="text" id="editEconomico" required>
+                </div>
+                <div class="form-group">
+                    <label for="editOperador">Operador *</label>
+                    <input type="text" id="editOperador" required>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="editTurno">Turno *</label>
+                        <select id="editTurno" required>
+                            <option value="Día">Día</option>
+                            <option value="Noche">Noche</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editMedio">Medio de recepción *</label>
+                        <select id="editMedio" required>
+                            <option value="Operador">Operador</option>
+                            <option value="Servicio a Cliente">Servicio a Cliente</option>
+                            <option value="Alertas">Alertas</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="editEmpresa">Empresa *</label>
+                        <select id="editEmpresa" required>
+                            <option value="TLM">TLM</option>
+                            <option value="SET">SET</option>
+                            <option value="ETO">ETO</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCategoria">Categoría *</label>
+                        <select id="editCategoria" required>
+                            <option value="Atencion de Alertas">Atencion de Alertas</option>
+                            <option value="Siniestros">Siniestros</option>
+                            <option value="Atencion al Operador">Atencion al Operador</option>
+                            <option value="Atencion a servicio a cliente">Atencion a servicio a cliente</option>
+                            <option value="Revision de Camaras">Revision de Camaras</option>
+                            <option value="Paro de Motor">Paro de Motor</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editSubtemaMotor">SubTema / Motor *</label>
+                    <input type="text" id="editSubtemaMotor" required>
+                </div>
+                <div class="form-group">
+                    <label for="editObservaciones">Observaciones</label>
+                    <textarea id="editObservaciones" rows="2"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancelEditBtn" class="btn-secondary-sm">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <img src="img/Logo.avif" alt="Grupo 3T" class="footer-logo">
+                <p>TRANSFORMANDO EL TRANSPORTE TERRESTRE</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Grupo 3T • Uso Interno de Monitoreo.</p>
+        </div>
+    </footer>
+
+    <!-- Marca de Agua Fija + Botón de GitHub en Esquina -->
+    <div class="watermark-dock">
+        <div class="watermark-fixed" aria-hidden="true">
+            VERSION DE PRUEBA DEL NUEVO SISTEMA DE INCIDENCIAS, DESARROLLADO POR ANGEL JUAN PABLO ESQUIVEL SAUCEDA MONITORISTA 3T
+        </div>
+        <a href="https://github.com/iJuanFly"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="github-corner-btn"
+           aria-label="Abrir GitHub de iJuanFly"
+           title="GitHub: https://github.com/iJuanFly">
+            <i class="fab fa-github"></i>
+            <span>GitHub</span>
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
